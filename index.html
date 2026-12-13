@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071009">
+<title>平安夜自测：你骨子里是哪种圣诞角色</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===================== 基础变量与重置 ===================== */
+:root{
+  --pine-0:#050c09;
+  --pine-1:#08160f;
+  --pine-2:#0e2419;
+  --gold:#d9b46f;
+  --gold-soft:#e8cd97;
+  --gold-line:rgba(217,180,111,.22);
+  --crimson:#8f2b2b;
+  --cream:#f7f0e2;
+  --paper:#fbf6ea;
+  --paper-2:#f2e7d3;
+  --ink:#16241c;
+  --ink-soft:#4b5b50;
+  --text:#e9e2d4;
+  --muted:#9c9a8e;
+  --serif:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --r-lg:24px;
+  --r-md:16px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:var(--sans);
+  color:var(--text);
+  background:var(--pine-0);
+  min-height:100dvh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(120% 70% at 15% -10%, rgba(217,180,111,.16), transparent 55%),
+    radial-gradient(90% 60% at 92% 8%, rgba(143,43,43,.26), transparent 60%),
+    radial-gradient(80% 50% at 50% 108%, rgba(38,84,63,.42), transparent 62%),
+    linear-gradient(180deg,#06100b 0%, #0a1a13 42%, #07120c 100%);
+  z-index:-2;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size:26px 26px;
+  z-index:-1;
+  opacity:.5;
+  pointer-events:none;
+}
+button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit;}
+h1,h2,h3,p{margin:0;}
+
+/* ===================== 飘雪 ===================== */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.snow i{
+  position:absolute;top:-12px;border-radius:50%;
+  background:rgba(255,255,255,.9);
+  filter:blur(.2px);
+  animation-name:fall;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+@keyframes fall{
+  0%{transform:translate3d(0,-10vh,0);}
+  100%{transform:translate3d(var(--drift,14px),110vh,0);}
+}
+
+/* ===================== 布局 ===================== */
+.app{
+  position:relative;
+  z-index:1;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:34px 18px 42px;
+  padding-bottom:calc(42px + env(safe-area-inset-bottom));
+}
+.view{width:100%;max-width:640px;display:none;}
+.view.is-active{display:block;animation:viewIn .55s cubic-bezier(.22,.68,.28,1) both;}
+@keyframes viewIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+.view-inner{width:100%;max-width:640px;margin:0 auto;}
+body[data-view="quiz"] .app{justify-content:flex-start;padding-top:clamp(26px,7vh,64px);}
+body[data-view="result"] .app{justify-content:flex-start;padding-top:clamp(24px,5vh,52px);}
+
+/* ===================== 品牌眉标 ===================== */
+.eyebrow{
+  font-family:var(--sans);
+  font-size:11px;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--gold);
+  opacity:.85;
+  text-align:center;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+.eyebrow::before,.eyebrow::after{
+  content:"";
+  width:26px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold-line),transparent);
+}
+
+/* ===================== 首页 ===================== */
+.home{text-align:center;padding-top:6px;}
+.title{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:clamp(38px,11.5vw,58px);
+  line-height:1.12;
+  letter-spacing:.06em;
+  color:var(--cream);
+  text-shadow:0 0 26px rgba(217,180,111,.28);
+}
+.title .dot{color:var(--gold);}
+.subtitle{
+  margin-top:14px;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(15px,4.2vw,19px);
+  line-height:1.9;
+  letter-spacing:.14em;
+  color:var(--gold-soft);
+}
+.subtitle em{
+  font-style:normal;
+  display:inline-block;
+  border-bottom:1px solid var(--gold-line);
+  padding-bottom:2px;
+}
+.icon-row{
+  margin:26px auto 8px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  max-width:298px;
+}
+.icon-row span{
+  width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:21px;
+  border-radius:14px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(217,180,111,.16);
+  animation:float 5.2s ease-in-out infinite;
+}
+.icon-row span:nth-child(2n){animation-delay:-1.4s;}
+.icon-row span:nth-child(3n){animation-delay:-2.6s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.lead{
+  margin:18px auto 0;
+  max-width:22em;
+  font-size:14px;
+  line-height:1.95;
+  color:var(--muted);
+}
+.lead b{color:var(--gold-soft);font-weight:500;}
+
+/* 按钮 */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-radius:999px;
+  font-size:15px;
+  letter-spacing:.12em;
+  transition:transform .2s ease, box-shadow .25s ease, background .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-primary{
+  margin-top:34px;
+  width:min(100%,320px);
+  padding:16px 30px;
+  font-weight:500;
+  color:#1a1408;
+  background:linear-gradient(180deg,#f2dcab,#d9b46f 55%,#c19d57);
+  box-shadow:0 14px 34px -14px rgba(217,180,111,.7), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 40px -16px rgba(217,180,111,.8), inset 0 1px 0 rgba(255,255,255,.7);}
+.btn-primary:active{transform:translateY(0) scale(.985);}
+.btn-ghost{
+  margin-top:22px;
+  padding:10px 18px;
+  font-size:13px;
+  color:var(--muted);
+  border:1px solid rgba(217,180,111,.16);
+  border-radius:999px;
+  background:rgba(255,255,255,.02);
+}
+.btn-ghost:hover{color:var(--gold-soft);border-color:rgba(217,180,111,.4);}
+.meta{
+  margin-top:16px;
+  font-size:11.5px;
+  letter-spacing:.18em;
+  color:rgba(156,154,142,.8);
+}
+
+/* ===================== 答题页 ===================== */
+.quiz{width:100%;}
+.bar-row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+  font-family:var(--serif);
+  font-size:12px;
+  letter-spacing:.16em;
+  color:var(--muted);
+}
+.bar-row .now{color:var(--gold);font-size:15px;font-weight:700;}
+.bar-track{
+  flex:1;
+  height:3px;
+  border-radius:99px;
+  background:rgba(255,255,255,.09);
+  overflow:hidden;
+}
+.bar-track i{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:99px;
+  background:linear-gradient(90deg,#a8823f,var(--gold) 60%,#f6e3b6);
+  box-shadow:0 0 12px rgba(217,180,111,.55);
+  transition:width .45s cubic-bezier(.3,.8,.3,1);
+}
+.q-panel{
+  background:linear-gradient(170deg, rgba(255,255,255,.062), rgba(255,255,255,.018));
+  border:1px solid rgba(217,180,111,.18);
+  border-radius:var(--r-lg);
+  padding:26px 20px 22px;
+  box-shadow:0 30px 70px -40px #000, inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(6px);
+}
+.q-tag{
+  font-size:10.5px;
+  letter-spacing:.3em;
+  color:rgba(217,180,111,.7);
+  margin-bottom:12px;
+}
+.q-text{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(18px,5vw,21px);
+  line-height:1.66;
+  letter-spacing:.02em;
+  color:var(--cream);
+  margin-bottom:22px;
+}
+.opts{display:flex;flex-direction:column;gap:11px;}
+.opt{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  width:100%;
+  text-align:left;
+  padding:14px 15px;
+  border-radius:14px;
+  border:1px solid rgba(217,180,111,.16);
+  background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  color:var(--text);
+  font-size:14.8px;
+  line-height:1.62;
+  transition:border-color .2s ease, background .2s ease, transform .18s ease, box-shadow .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.opt span.k{
+  flex:0 0 22px;
+  height:22px;
+  margin-top:1px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:7px;
+  font-family:var(--serif);
+  font-size:11.5px;
+  color:rgba(217,180,111,.9);
+  background:rgba(217,180,111,.11);
+  border:1px solid rgba(217,180,111,.22);
+  transition:all .2s ease;
+}
+@media (hover:hover){
+  .opt:hover{
+    border-color:rgba(217,180,111,.5);
+    background:linear-gradient(180deg, rgba(217,180,111,.1), rgba(255,255,255,.02));
+    transform:translateY(-1px);
+  }
+  .opt:hover span.k{background:rgba(217,180,111,.24);color:#fff8e8;}
+}
+.opt.is-sel{
+  border-color:var(--gold);
+  background:linear-gradient(180deg, rgba(217,180,111,.19), rgba(217,180,111,.06));
+  box-shadow:0 0 0 1px rgba(217,180,111,.34) inset, 0 10px 26px -18px rgba(217,180,111,.9);
+}
+.opt.is-sel span.k{background:var(--gold);color:#1a1408;border-color:var(--gold);}
+.q-panel.swap-out{animation:swapOut .16s ease forwards;}
+.q-panel.swap-in{animation:swapIn .34s cubic-bezier(.22,.68,.28,1) both;}
+@keyframes swapOut{to{opacity:0;transform:translateY(-10px) scale(.99);}}
+@keyframes swapIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+/* ===================== 结果页 ===================== */
+.result-wrap{width:100%;display:flex;flex-direction:column;align-items:center;}
+.card{
+  position:relative;
+  width:100%;
+  max-width:430px;
+  border-radius:26px;
+  overflow:hidden;
+  background:linear-gradient(168deg, #fdf9ef 0%, var(--paper) 46%, var(--paper-2) 100%);
+  box-shadow:0 40px 90px -46px #000, 0 0 0 1px rgba(217,180,111,.4);
+  color:var(--ink);
+  animation:cardIn .7s cubic-bezier(.2,.7,.25,1) both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.965);}to{opacity:1;transform:none;}}
+.card::before{
+  content:"";
+  position:absolute;
+  top:-40px;right:-40px;
+  width:180px;height:180px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(217,180,111,.34), transparent 68%);
+  pointer-events:none;
+}
+.card::after{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,#8f2b2b,#c1503f 30%,var(--gold) 62%,#e6d3a6);
+}
+.card-head{
+  padding:26px 26px 0;
+  text-align:center;
+  position:relative;
+}
+.card-kicker{
+  font-size:10px;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:#9b7b40;
+}
+.card-icon{
+  margin:14px auto 4px;
+  width:96px;height:96px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:50px;
+  border-radius:50%;
+  background:radial-gradient(circle at 34% 26%, #fffdf6, #f3e6cb 62%, #e6d3ac);
+  box-shadow:0 12px 26px -14px rgba(143,43,43,.5), inset 0 0 0 1px rgba(255,255,255,.9), 0 0 0 6px rgba(217,180,111,.14);
+  animation:bob 4.4s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.card-name{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:32px;
+  letter-spacing:.05em;
+  color:#12201a;
+  margin-top:12px;
+}
+.card-en{
+  margin-top:6px;
+  font-size:10.5px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:#a4906a;
+}
+.slogan{
+  margin:16px 22px 0;
+  padding:13px 16px;
+  border-left:2px solid var(--gold);
+  background:linear-gradient(90deg, rgba(217,180,111,.16), rgba(217,180,111,0));
+  border-radius:0 10px 10px 0;
+  font-family:var(--serif);
+  font-size:14.5px;
+  line-height:1.8;
+  color:#3a2f1c;
+  text-align:left;
+}
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  justify-content:center;
+  margin:18px 22px 0;
+}
+.tags span{
+  font-size:11px;
+  letter-spacing:.06em;
+  padding:5px 10px;
+  border-radius:99px;
+  color:#6d5327;
+  background:rgba(217,180,111,.17);
+  border:1px solid rgba(177,138,71,.3);
+}
+.fit{
+  margin:20px 22px 0;
+  padding-top:16px;
+  border-top:1px dashed rgba(160,130,80,.34);
+}
+.fit-title{
+  font-size:10px;
+  letter-spacing:.26em;
+  color:#a4906a;
+  margin-bottom:11px;
+}
+.fit-row{margin-bottom:9px;}
+.fit-row:last-child{margin-bottom:0;}
+.fit-line{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  font-size:12px;
+  color:#4a3f2b;
+  margin-bottom:4px;
+}
+.fit-line em{font-style:normal;color:#8a7448;font-variant-numeric:tabular-nums;}
+.fit-track{height:5px;border-radius:99px;background:rgba(120,95,55,.14);overflow:hidden;}
+.fit-track i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#b8903f,#d9b46f 70%,#efd9a8);
+  transition:width .9s cubic-bezier(.2,.7,.3,1);
+}
+.sects{padding:20px 26px 0;}
+.sect{margin-bottom:16px;}
+.sect-label{
+  display:flex;align-items:center;gap:7px;
+  font-size:10px;letter-spacing:.24em;color:#9b7b40;margin-bottom:6px;
+}
+.sect-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(177,138,71,.36),transparent);}
+.sect p{font-size:13.4px;line-height:1.9;color:#37402f;}
+.egg-box{
+  margin:18px 22px 0;
+  padding:14px 16px;
+  border-radius:14px;
+  border:1px dashed rgba(143,43,43,.42);
+  background:linear-gradient(160deg, rgba(143,43,43,.07), rgba(217,180,111,.07));
+}
+.egg-box .sect-label{color:#a1442f;}
+.egg-box p{font-size:13px;line-height:1.88;color:#453425;}
+.card-foot{
+  margin-top:22px;
+  padding:14px 22px 16px;
+  text-align:center;
+  background:linear-gradient(180deg, rgba(14,36,25,0), rgba(14,36,25,.06));
+  border-top:1px solid rgba(177,138,71,.22);
+}
+.card-foot .mark{
+  font-family:var(--serif);
+  font-size:11px;
+  letter-spacing:.3em;
+  color:#8a7448;
+}
+.card-foot .hint{margin-top:5px;font-size:10px;letter-spacing:.12em;color:#a99a7d;}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-top:22px;
+  width:100%;
+  max-width:430px;
+}
+.actions .btn{flex:1 1 130px;padding:13px 16px;font-size:13.5px;letter-spacing:.1em;}
+.btn-line{
+  color:var(--gold-soft);
+  border:1px solid rgba(217,180,111,.4);
+  background:rgba(217,180,111,.06);
+}
+.btn-line:hover{background:rgba(217,180,111,.14);}
+.btn-fill{
+  color:#1a1408;
+  background:linear-gradient(180deg,#f2dcab,#d9b46f 60%,#c19d57);
+  font-weight:500;
+}
+.btn-fill:hover{transform:translateY(-2px);}
+.toast{
+  position:fixed;
+  left:50%;bottom:34px;
+  transform:translate(-50%,14px);
+  padding:9px 18px;
+  border-radius:99px;
+  font-size:12.5px;
+  letter-spacing:.08em;
+  color:#1a1408;
+  background:var(--gold-soft);
+  opacity:0;
+  pointer-events:none;
+  transition:all .3s ease;
+  z-index:50;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 大字/桌面微调 */
+@media (min-width:700px){
+  .app{padding-top:52px;padding-bottom:60px;}
+  .q-panel{padding:34px 30px 28px;}
+  .opt{font-size:15.2px;padding:15px 18px;}
+  .card{max-width:440px;}
+  .actions{max-width:440px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+  .snow{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<main class="app">
+
+  <!-- ===== 视图：首页 ===== -->
+  <section class="view is-active" id="view-home">
+    <div class="view-inner home">
+      <p class="eyebrow">MERRY CHRISTMAS</p>
+      <h1 class="title">平安夜<span class="dot">·</span>自测</h1>
+      <p class="subtitle">你骨子里<br><em>是哪种圣诞角色</em></p>
+
+      <div class="icon-row" aria-hidden="true">
+        <span>🎅</span><span>🦌</span><span>💚</span><span>🕯️</span><span>🫖</span>
+        <span>⛄</span><span>🐐</span><span>🐧</span><span>🍪</span>
+      </div>
+
+      <p class="lead">25 道生活化小题，从<b>习惯、处事、社交、情绪、偏好</b>里看你是谁。<br>不用想太久，第一反应最准。</p>
+
+      <button class="btn btn-primary" id="startBtn" type="button">开始自测 →</button>
+      <p class="meta">25 题 · 约 3 分钟 · 9 种圣诞人格</p>
+    </div>
+  </section>
+
+  <!-- ===== 视图：答题 ===== -->
+  <section class="view" id="view-quiz">
+    <div class="view-inner quiz">
+      <div class="bar-row">
+        <span class="now" id="qNow">01</span>
+        <span id="qTotal">/ 25</span>
+        <div class="bar-track"><i id="barFill"></i></div>
+      </div>
+
+      <div class="q-panel" id="qPanel">
+        <p class="q-tag" id="qTag">QUESTION 01</p>
+        <h2 class="q-text" id="qText">题目</h2>
+        <div class="opts" id="opts"></div>
+      </div>
+
+      <div style="display:flex;justify-content:center;">
+        <button class="btn btn-ghost" id="backBtn" type="button">← 上一题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：结果 ===== -->
+  <section class="view" id="view-result">
+    <div class="view-inner result-wrap">
+      <div id="resultCardSlot"></div>
+      <div class="actions">
+        <button class="btn btn-line" id="copyBtn" type="button">复制我的结果</button>
+        <button class="btn btn-fill" id="retryBtn" type="button">再测一次</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+/* =========================================================
+   1. 角色库
+   ========================================================= */
+const CHARS = {
+  santa: {
+    name:"圣诞老人", en:"Santa Claus", icon:"🎅",
+    slogan:"你负责把整个冬天照亮，也允许有人替你拎一下袋子。",
+    tags:["天生的组织者","把节日过成项目","给出去才安心"],
+    traits:"你是那种先看别人缺什么、再想自己要不要的人。对你来说圣诞从来不是一天，而是一件要提前一个月准备的工程，而且你真的会准备完。",
+    reason:"你的答案里反复出现「安排」「准备」「替别人想一步」。你不是爱出风头，你只是受不了有人被落下。",
+    advantage:"你能让一个陌生人觉得自己被记得——这是极稀缺的能力，也是你身上最贵的社交资产。",
+    egg:"心理学里有个「给予者优势」：最乐于付出的人，长期成就反而最高。不过圣诞夜最容易在沙发上睡着的，也是你。"
+  },
+  rudolph: {
+    name:"鲁道夫", en:"Rudolph", icon:"🦌",
+    slogan:"你的鼻子会发光，只是雾大的时候，你自己看不见。",
+    tags:["低调但扛事","被低估的那一个","雾里领航"],
+    traits:"你温和、耐扛，不太主动站到中间，但真出事的时候，站出来的总是你。你习惯把功劳让出去，把麻烦留下来。",
+    reason:"你在被忽视的时候没有变尖，也没有走开，而是把事做完了。这种安静的分量，25 道题藏不住。",
+    advantage:"别人慌的时候，你的稳定就是答案。你天生擅长在低处发光——雾越大，你越亮。",
+    egg:"那盏红鼻子最初是被排挤的理由，后来成了领航的灯。你身上也有这种「缺点后来救了自己」的运气。"
+  },
+  grinch: {
+    name:"格林奇", en:"The Grinch", icon:"💚",
+    slogan:"你嘴上说着讨厌圣诞，手里已经偷偷把彩灯插上电了。",
+    tags:["嘴硬心软","低电量社交","清醒的旁观者"],
+    traits:"对外是省电模式，对内是一片忘了关的暖气。你讨厌形式主义，但从没缺席过真正重要的场合。",
+    reason:"你对热闹保持着礼貌的距离，却在细节里露了馅——你记得住每个人的喜好，也记得住每个人的雷点。",
+    advantage:"你的清醒是团队的防腐剂。你能一眼看出哪件事其实没必要做，替所有人省下大把时间。",
+    egg:"你的心不是「小了两号」，只是需要比别人多一点时间才打开。而一旦打开，会长大三倍——这是原版剧情。"
+  },
+  jesus: {
+    name:"马槽里的光", en:"The Manger Light", icon:"🕯️",
+    slogan:"你不喧哗，但你站的地方，别人会想坐下来。",
+    tags:["安静的光","先安顿别人","信念感"],
+    traits:"你平和、有耐心，对人的痛苦格外敏感，做事不太计较回报。你相信温柔本身是有力量的，而且你用很多年证明了这一点。",
+    reason:"你的选择里有一种安静的重量：先安顿别人的情绪，再处理自己的。你不急着被理解，也不急着被看见。",
+    advantage:"你能让一个正在崩的人觉得「还可以再撑一下」。这种能力不会上热搜，但非常耐用。",
+    egg:"你是全场唯一会记得给楼下的猫留一口饭的人。这种善意不会立刻有回音，但它总会绕一圈回来。"
+  },
+  claus: {
+    name:"克劳斯夫人", en:"Mrs. Claus", icon:"🫖",
+    slogan:"所有人都在等圣诞老人，只有你知道袜子放在哪个抽屉。",
+    tags:["幕后操盘手","细节控","后勤总部"],
+    traits:"你不抢镜，但整场节日的顺畅都是你算出来的。厨房、日程表、每个人的忌口，全在你脑子里排着队。",
+    reason:"你的答案几乎都在处理「怎么让这件事顺利发生」。你是那种把事情做对、还让别人以为本来就该这么顺的人。",
+    advantage:"把混乱变成秩序是你的本能。别人看到的是氛围，你看到的是流程——而流程才是氛围的地基。",
+    egg:"传说里克劳斯夫人管着整个北极的伙食和名单。所以你不是配角，你是总部。"
+  },
+  frosty: {
+    name:"雪人冻冻", en:"Frosty", icon:"⛄",
+    slogan:"你知道自己会化，所以每一个当下都玩得很认真。",
+    tags:["童心未泯","即兴派","快乐优先"],
+    traits:"你情绪来得快去得也快，快乐是你的最高指令。你不擅长长期焦虑，因为你总觉得下一个好玩的事就在前面。",
+    reason:"你的答案里全是「先开心再说」。你把生活过成了一场不用彩排的雪仗，而且你从来不是旁观的那一个。",
+    advantage:"你是那种能把沉闷房间点着的人。你的松弛会传染，而且治好了很多人的紧绷。",
+    egg:"雪人的命很短，所以它从不浪费时间去讨厌谁。这可能是全场最高级的活法。"
+  },
+  goat: {
+    name:"耶夫勒羊", en:"Yule Goat", icon:"🐐",
+    slogan:"你不说话的时候，事情正在被你悄悄做完。",
+    tags:["沉默实干派","念旧","说到做到"],
+    traits:"你慢热、重承诺，一旦认了就很久。别人还在讨论方案，你已经把第一步做完了，只是没说。",
+    reason:"你选的都是「稳、准、不折腾」的答案。你把老规矩守成了护身符，也守成了别人对你的信任。",
+    advantage:"你的靠谱是复利。时间越久，别人越离不开你，而这件事在短期里几乎看不出来。",
+    egg:"北欧广场上那只稻草羊，每年都有人想烧掉它，它每年都重新站回去。你的复原力也是这么长出来的。"
+  },
+  penguin: {
+    name:"圣诞企鹅", en:"Christmas Penguin", icon:"🐧",
+    slogan:"你怕冷，但只要有人一起，你连南极都敢去。",
+    tags:["群居动物","关系型选手","笨拙的可爱"],
+    traits:"你重感情、怕孤单，最怕的不是辛苦，是被落下。你在人群里才完整，一个人的时候反而容易胡思乱想。",
+    reason:"你的答案几乎都带着「我们」。你的安全感不是自己给的，是关系里长出来的——这不丢人，这是你的天赋。",
+    advantage:"你是天然的黏合剂。一个群有没有你，温度真的不一样，而且大家心里都知道。",
+    egg:"企鹅过冬靠挤在一起，并且轮流站到最外圈。你也是那种会默默走去外圈的人。"
+  },
+  ginger: {
+    name:"姜饼小人", en:"Gingerbread Man", icon:"🍪",
+    slogan:"你跑得比谁都快，因为你知道自己甜得有底气。",
+    tags:["社交润滑剂","机灵鬼","坐不住"],
+    traits:"你嘴甜、反应快，讨厌被框住。尴尬的场面，你三句话就能化掉，化完还顺手把气氛抬了一档。",
+    reason:"你的答案透着一股「试试看嘛」的劲儿。遇到墙你会找门，没有门就翻窗——总之你不会站在原地。",
+    advantage:"你的情绪价值是硬通货。你在的地方气氛就不会冷，这在任何关系里都能换到东西。",
+    egg:"童话里那个姜饼小人一路喊「你抓不到我」，最后输给了狐狸的耐心。你唯一要小心的，是太会跑而忘了停。"
+  }
+};
+
+/* =========================================================
+   2. 题库（25 题 × 4 选项，选项映射性格维度）
+   ========================================================= */
+const QS = [
+  { t:"闹钟响了，你的第一反应是？", o:[
+    { l:"先想一遍今天要见的人、要交代的事", s:{claus:2,penguin:1} },
+    { l:"再躺五分钟，顺便在脑子里编一段小剧场", s:{frosty:2,ginger:1} },
+    { l:"直接坐起来，今天要做的事早就排好队了", s:{santa:2,goat:1} },
+    { l:"关掉闹钟，先在心里叹口气：又是一天", s:{grinch:2,rudolph:1} }
+  ]},
+  { t:"出门前你一定会做的一件事？", o:[
+    { l:"站在镜子前配很久，配饰比衣服更花心思", s:{ginger:2,frosty:1} },
+    { l:"先在群里问一句「你们几点到」", s:{penguin:2,rudolph:1} },
+    { l:"提前半小时出门，宁愿在附近等也不迟到", s:{goat:2,santa:1} },
+    { l:"检查包里东西齐不齐，确认不会给别人添麻烦", s:{rudolph:2,grinch:1} }
+  ]},
+  { t:"冬天的通勤路上，你多半在？", o:[
+    { l:"看着窗外发呆，想一些很远的事", s:{jesus:2,rudolph:1} },
+    { l:"耳机里循环同一首歌，脑子里过今天的安排", s:{claus:2,santa:1} },
+    { l:"看到路边的小猫，会停下来看两眼", s:{frosty:2,ginger:1} },
+    { l:"给同事发消息，把路上想到的事先交代掉", s:{santa:2,penguin:1} }
+  ]},
+  { t:"你的房间最像哪一句？", o:[
+    { l:"很空，只有一盏很暖的灯，谁也别来找我", s:{grinch:2,jesus:1} },
+    { l:"到处是「这个好可爱」的小东西", s:{ginger:2,frosty:1} },
+    { l:"到处是和别人的合照、一起买的同款", s:{penguin:2,santa:1} },
+    { l:"东西不少，但每样都有自己的位置", s:{goat:2,claus:1} }
+  ]},
+  { t:"快递到了，你先做什么？", o:[
+    { l:"检查有没有磕碰，包装留好，万一要退", s:{rudolph:2,claus:1} },
+    { l:"拍张照发给朋友：「你看这个可爱不可爱」", s:{penguin:2,frosty:1} },
+    { l:"先放一边，等有心情了再拆", s:{grinch:2,rudolph:1} },
+    { l:"立刻拆开试一遍，好不好玩最重要", s:{frosty:2,ginger:1} }
+  ]},
+  { t:"手机里 99+ 条未读消息，你会？", o:[
+    { l:"一个个回，顺手把该办的事办了", s:{santa:2,claus:1} },
+    { l:"全部标已读，世界清净了", s:{grinch:2,goat:1} },
+    { l:"直接发个表情包，把人叫出来当面聊", s:{ginger:2,penguin:1} },
+    { l:"只回一句「我在，你们先聊」", s:{penguin:2,rudolph:1} }
+  ]},
+  { t:"一群人吃饭，点菜的人通常是？", o:[
+    { l:"先把人均算一遍，够吃就好，不浪费", s:{goat:2,claus:1} },
+    { l:"先问一圈谁不吃辣谁忌口，再点", s:{santa:2,claus:1} },
+    { l:"「你们点，我什么都吃」", s:{jesus:2,rudolph:1} },
+    { l:"抢过菜单：「今天让你们吃点没吃过的」", s:{ginger:2,claus:1} }
+  ]},
+  { t:"朋友临时放了你鸽子，你会？", o:[
+    { l:"有点失落，但自己找点事做，很快翻篇", s:{frosty:2,rudolph:1} },
+    { l:"说「没事」，然后真的没事，还反过来安慰他", s:{jesus:2,santa:1} },
+    { l:"表面说没事，心里记了一笔", s:{grinch:2,goat:1} },
+    { l:"立刻在群里喊人，凑一桌新的", s:{ginger:2,penguin:1} }
+  ]},
+  { t:"有人当面夸你，你的第一反应是？", o:[
+    { l:"立刻说「没有没有」，然后偷偷开心一整天", s:{penguin:2,rudolph:1} },
+    { l:"「谢谢，不过主要还是大家一起弄的」", s:{goat:2,santa:1} },
+    { l:"有点不知所措，赶紧把话题转到对方身上", s:{rudolph:2,jesus:1} },
+    { l:"笑着接住：「谢谢，你今天也很好看」", s:{ginger:2,claus:1} }
+  ]},
+  { t:"排队时有人插到你前面，你会？", o:[
+    { l:"沉默地看着他，用眼神把人请回去", s:{rudolph:2,claus:1} },
+    { l:"「算了，两分钟而已」，然后真的不在意了", s:{frosty:2,jesus:1} },
+    { l:"直接开口：「不好意思，队尾在后面」", s:{santa:2,goat:1} },
+    { l:"心里翻个白眼，回头跟朋友吐槽一遍", s:{grinch:2,ginger:1} }
+  ]},
+  { t:"团队里有个没人愿意接的苦活，最后？", o:[
+    { l:"没等别人开口，我已经说了「给我吧」", s:{santa:2,rudolph:1} },
+    { l:"不声不响做完了，也没说是我做的", s:{claus:2,jesus:1} },
+    { l:"先问清楚要花多久，再决定接不接", s:{goat:2,santa:1} },
+    { l:"拉上一个人一起做，「两个人快一点」", s:{penguin:2,ginger:1} }
+  ]},
+  { t:"离截止只剩一天，你的状态是？", o:[
+    { l:"早就做完了，现在在帮别人看", s:{rudolph:2,goat:1} },
+    { l:"反而特别清醒，越紧张越能打", s:{santa:2,rudolph:1} },
+    { l:"一边吐槽一边做，效率奇高", s:{grinch:2,frosty:1} },
+    { l:"先给自己泡杯热的，仪式感不能丢", s:{frosty:2,jesus:1} }
+  ]},
+  { t:"朋友半夜发来一句「在吗」，你会？", o:[
+    { l:"直接打电话过去：「怎么了，说」", s:{jesus:2,santa:1} },
+    { l:"秒回，然后陪他聊到天亮", s:{penguin:2,claus:1} },
+    { l:"先问：「要不要给你点个夜宵」", s:{claus:2,penguin:1} },
+    { l:"回一个「在」，然后等他自己开口，不催", s:{rudolph:2,jesus:1} }
+  ]},
+  { t:"逛街看到一件很好看但很贵的东西，你？", o:[
+    { l:"拍下来发给朋友：「你猜多少钱」", s:{ginger:2,penguin:1} },
+    { l:"记住价格，等打折，或者找平替", s:{claus:2,goat:1} },
+    { l:"看一眼就走，觉得没必要", s:{grinch:2,goat:1} },
+    { l:"站在那儿看很久，想着这笔钱能给别人做点什么", s:{jesus:2,rudolph:1} }
+  ]},
+  { t:"下雪天，你最想做的事是？", o:[
+    { l:"冲出去踩第一脚雪，堆个歪歪扭扭的雪人", s:{frosty:2,ginger:1} },
+    { l:"马上约人，人多才好玩", s:{penguin:2,frosty:1} },
+    { l:"煮一壶热的东西，坐在窗边看雪", s:{jesus:2,claus:1} },
+    { l:"把去年那件厚毛衣翻出来，老规矩不能变", s:{goat:2,claus:1} }
+  ]},
+  { t:"圣诞电影你选哪一部？", o:[
+    { l:"热热闹闹的合家欢喜剧，看完心情很好", s:{frosty:2,penguin:1} },
+    { l:"有点慢、有点暖的那部，看完会安静一会儿", s:{jesus:2,rudolph:1} },
+    { l:"反套路、主角很毒舌的那一部", s:{grinch:2,ginger:1} },
+    { l:"老片子，黑白也看，每年重看一遍", s:{goat:2,claus:1} }
+  ]},
+  { t:"你送礼物的方式是？", o:[
+    { l:"提前一个月开始想，最后一定送到心坎上", s:{santa:2,claus:1} },
+    { l:"包装要好看，卡片一定要手写", s:{claus:2,ginger:1} },
+    { l:"送实用的，送不起贵的就送对的", s:{goat:2,rudolph:1} },
+    { l:"临时起意，看到什么觉得像他就买", s:{ginger:2,frosty:1} }
+  ]},
+  { t:"收到一份你其实不太喜欢的礼物，你会？", o:[
+    { l:"认真道谢，然后好好收起来", s:{jesus:2,claus:1} },
+    { l:"当场说「这个我用不上」，但会解释清楚", s:{grinch:2,goat:1} },
+    { l:"假装很喜欢，回头偷偷想办法转送", s:{penguin:2,grinch:1} },
+    { l:"直接问：「是不是买错了，我们换一个」", s:{ginger:2,santa:1} }
+  ]},
+  { t:"关于新年计划，你通常是？", o:[
+    { l:"写下来，分成季度，年底真的会翻出来看", s:{goat:2,santa:1} },
+    { l:"不写，但心里有数，该做的都会做", s:{santa:2,rudolph:1} },
+    { l:"写三条，能完成一条就算赢", s:{rudolph:2,frosty:1} },
+    { l:"计划就是没有计划，走一步看一步", s:{frosty:2,ginger:1} }
+  ]},
+  { t:"到了一个新场合，一个人都不认识，你会？", o:[
+    { l:"找个角落站一会儿，等有人来搭话", s:{rudolph:2,penguin:1} },
+    { l:"先观察谁最有趣，再决定要不要开口", s:{grinch:2,ginger:1} },
+    { l:"主动开口：「你好，我是……」", s:{ginger:2,santa:1} },
+    { l:"去找那个同样落单的人", s:{jesus:2,penguin:1} }
+  ]},
+  { t:"手机相册里最多的是？", o:[
+    { l:"和朋友们的合照、聊天截图", s:{penguin:2,ginger:1} },
+    { l:"风景、天空、路边的猫", s:{jesus:2,frosty:1} },
+    { l:"便签截图：待办、清单、别人的尺寸和忌口", s:{claus:2,goat:1} },
+    { l:"一切「这个好可爱」的东西", s:{frosty:2,ginger:1} }
+  ]},
+  { t:"对「传统」这件事，你的态度是？", o:[
+    { l:"老规矩一样都不能少，这是根", s:{goat:2,claus:1} },
+    { l:"仪式不为热闹，是为了记住某些人", s:{jesus:2,rudolph:1} },
+    { l:"要有仪式感，但每年都想换新玩法", s:{frosty:2,ginger:1} },
+    { l:"能省就省，形式主义真的没必要", s:{grinch:2,goat:1} }
+  ]},
+  { t:"遇到麻烦，你的第一反应是？", o:[
+    { l:"先深呼吸，把事情拆成几件小事", s:{rudolph:2,goat:1} },
+    { l:"立刻找人，一个人扛太慢", s:{santa:2,penguin:1} },
+    { l:"先在心里骂一句，然后开始解决", s:{grinch:2,ginger:1} },
+    { l:"先照顾在场最慌的那个人", s:{jesus:2,claus:1} }
+  ]},
+  { t:"计划被彻底打乱了，你会？", o:[
+    { l:"有点烦，但很快接受，反正也拦不住", s:{jesus:2,frosty:1} },
+    { l:"兴奋，说不定会更好玩", s:{frosty:2,ginger:1} },
+    { l:"表面平静，内心已经开始重排方案", s:{claus:2,goat:1} },
+    { l:"需要一点时间才能缓过来", s:{rudolph:2,goat:1} }
+  ]},
+  { t:"如果平安夜只能做一件事，你选？", o:[
+    { l:"把礼物一个个送到该送的人手里", s:{santa:2,claus:1} },
+    { l:"和最喜欢的一群人挤在一起，闹到很晚", s:{penguin:2,frosty:1} },
+    { l:"安静地待着，给远方的人写几句话", s:{jesus:2,rudolph:1} },
+    { l:"什么都不安排，让这一夜自己发生", s:{grinch:2,frosty:1} }
+  ]}
+];
+
+/* =========================================================
+   3. 状态
+   ========================================================= */
+const state = { idx:0, answers:new Array(QS.length).fill(null) };
+
+const $ = id => document.getElementById(id);
+const views = { home:$("view-home"), quiz:$("view-quiz"), result:$("view-result") };
+
+function show(name){
+  Object.values(views).forEach(v=>v.classList.remove("is-active"));
+  views[name].classList.add("is-active");
+  document.body.dataset.view = name;
+  window.scrollTo(0,0);
+}
+
+/* =========================================================
+   4. 飘雪
+   ========================================================= */
+(function snow(){
+  const box = $("snow");
+  const n = window.innerWidth < 520 ? 18 : 26;
+  for(let i=0;i<n;i++){
+    const s = document.createElement("i");
+    const size = (1.6 + Math.random()*2.6).toFixed(2);
+    s.style.width = size+"px";
+    s.style.height = size+"px";
+    s.style.left = (Math.random()*100).toFixed(2)+"%";
+    s.style.opacity = (0.18 + Math.random()*0.55).toFixed(2);
+    s.style.animationDuration = (11 + Math.random()*13).toFixed(1)+"s";
+    s.style.animationDelay = (-Math.random()*22).toFixed(1)+"s";
+    s.style.setProperty("--drift",(Math.random()*70-35).toFixed(0)+"px");
+    box.appendChild(s);
+  }
+})();
+
+/* =========================================================
+   5. 答题渲染
+   ========================================================= */
+const panel = $("qPanel"), optsEl = $("opts"), qTextEl = $("qText"), qTagEl = $("qTag");
+const qNowEl = $("qNow"), qTotalEl = $("qTotal"), barFill = $("barFill");
+const KEYS = ["A","B","C","D"];
+let locked = false;
+
+function renderQuestion(dir){
+  const q = QS[state.idx];
+  qNowEl.textContent = String(state.idx+1).padStart(2,"0");
+  qTotalEl.textContent = "/ " + QS.length;
+  barFill.style.width = ((state.idx)/QS.length*100).toFixed(2) + "%";
+  qTagEl.textContent = "QUESTION " + String(state.idx+1).padStart(2,"0");
+  qTextEl.textContent = q.t;
+
+  optsEl.innerHTML = "";
+  q.o.forEach((opt,i)=>{
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opt" + (state.answers[state.idx] === i ? " is-sel" : "");
+    b.innerHTML = '<span class="k">'+KEYS[i]+'</span><span class="v"></span>';
+    b.querySelector(".v").textContent = opt.l;
+    b.addEventListener("click", ()=>choose(i));
+    optsEl.appendChild(b);
+  });
+
+  panel.classList.remove("swap-out","swap-in");
+  void panel.offsetWidth;
+  panel.classList.add("swap-in");
+  $("backBtn").style.visibility = state.idx === 0 ? "hidden" : "visible";
+}
+
+function choose(i){
+  if(locked) return;
+  const btns = optsEl.querySelectorAll(".opt");
+  if(!btns.length) return;
+  state.answers[state.idx] = i;
+  btns.forEach((b,k)=>b.classList.toggle("is-sel", k===i));
+
+  if(state.idx < QS.length - 1){
+    locked = true;
+    setTimeout(()=>{
+      panel.classList.add("swap-out");
+      setTimeout(()=>{
+        state.idx++;
+        renderQuestion();
+        locked = false;
+      },170);
+    },230);
+  }else{
+    barFill.style.width = "100%";
+    locked = true;
+    setTimeout(()=>{
+      locked = false;
+      renderResult();
+      show("result");
+    },330);
+  }
+}
+
+function goPrev(){
+  if(locked || state.idx === 0) return;
+  locked = true;
+  panel.classList.add("swap-out");
+  setTimeout(()=>{
+    state.idx--;
+    renderQuestion();
+    locked = false;
+  },170);
+}
+
+/* =========================================================
+   6. 计分
+   ========================================================= */
+function computeScores(){
+  const score = {};
+  Object.keys(CHARS).forEach(k=>score[k]=0);
+  state.answers.forEach((ai,qi)=>{
+    if(ai === null) return;
+    const s = QS[qi].o[ai].s;
+    for(const k in s) score[k] = (score[k]||0) + s[k];
+  });
+  return score;
+}
+
+function rankList(score){
+  const order = Object.keys(CHARS);
+  return order
+    .map(k=>({k, v:score[k]||0}))
+    .sort((a,b)=> b.v - a.v || order.indexOf(a.k) - order.indexOf(b.k));
+}
+
+/* =========================================================
+   7. 结果渲染
+   ========================================================= */
+function renderResult(){
+  const score = computeScores();
+  const rank = rankList(score);
+  const top = CHARS[rank[0].k];
+  const max = rank[0].v || 1;
+  const isTop = r => r.k === rank[0].k;
+  const fit = r => isTop(r) ? 100 : Math.min(96, Math.max(6, Math.round(r.v / max * 100)));
+
+  const fits = rank.slice(0,3).map(r=>{
+    const c = CHARS[r.k];
+    return `
+      <div class="fit-row">
+        <div class="fit-line">
+          <span>${c.icon} ${c.name}</span>
+          <em>契合度 ${fit(r)}%</em>
+        </div>
+        <div class="fit-track"><i data-w="${fit(r)}"></i></div>
+      </div>`;
+  }).join("");
+
+  const tags = top.tags.map(t=>`<span>${t}</span>`).join("");
+
+  $("resultCardSlot").innerHTML = `
+    <article class="card" id="resultCard">
+      <div class="card-head">
+        <p class="card-kicker">Your Christmas Persona</p>
+        <div class="card-icon">${top.icon}</div>
+        <h2 class="card-name">${top.name}</h2>
+        <p class="card-en">${top.en}</p>
+        <p class="slogan">「${top.slogan}」</p>
+        <div class="tags">${tags}</div>
+      </div>
+
+      <div class="fit">
+        <p class="fit-title">角色契合度</p>
+        ${fits}
+      </div>
+
+      <div class="sects">
+        <div class="sect">
+          <p class="sect-label">性格特点</p>
+          <p>${top.traits}</p>
+        </div>
+        <div class="sect">
+          <p class="sect-label">为什么是你</p>
+          <p>${top.reason}</p>
+        </div>
+        <div class="sect">
+          <p class="sect-label">隐藏优势</p>
+          <p>${top.advantage}</p>
+        </div>
+      </div>
+
+      <div class="egg-box">
+        <p class="sect-label">趣味彩蛋</p>
+        <p>${top.egg}</p>
+      </div>
+
+      <div class="card-foot">
+        <p class="mark">平安夜自测 · 25 题人格测试</p>
+        <p class="hint">截屏保存，发给那个最像的人</p>
+      </div>
+    </article>`;
+
+  // 进度条动画
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{
+      $("resultCardSlot").querySelectorAll(".fit-track i").forEach(el=>{
+        el.style.width = el.dataset.w + "%";
+      });
+    },260);
+  });
+
+  window.__share = {
+    name: top.name,
+    icon: top.icon,
+    slogan: top.slogan,
+    tags: top.tags.join(" · ")
+  };
+}
+
+/* =========================================================
+   8. 交互绑定
+   ========================================================= */
+$("startBtn").addEventListener("click", ()=>{
+  state.idx = 0;
+  state.answers = new Array(QS.length).fill(null);
+  renderQuestion();
+  show("quiz");
+});
+$("backBtn").addEventListener("click", goPrev);
+$("retryBtn").addEventListener("click", ()=>{
+  state.idx = 0;
+  state.answers = new Array(QS.length).fill(null);
+  renderQuestion();
+  show("quiz");
+});
+
+$("copyBtn").addEventListener("click", async ()=>{
+  const s = window.__share;
+  if(!s) return;
+  const text = `我的圣诞角色是「${s.name}」${s.icon}\n「${s.slogan}」\n${s.tags}\n— 平安夜自测 · 25题人格测试`;
+  try{
+    await navigator.clipboard.writeText(text);
+    toast("已复制，去发小红书吧");
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); toast("已复制，去发小红书吧"); }
+    catch(err){ toast("复制失败，可长按选择文字"); }
+    document.body.removeChild(ta);
+  }
+});
+
+let toastTimer;
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove("show"), 1800);
+}
+
+// 键盘：1-4 / A-D 选择，← 返回
+document.addEventListener("keydown", e=>{
+  if(!views.quiz.classList.contains("is-active")) return;
+  const k = e.key.toUpperCase();
+  if(["1","2","3","4"].includes(k)) choose(Number(k)-1);
+  else if(["A","B","C","D"].includes(k)) choose(KEYS.indexOf(k));
+  else if(e.key === "ArrowLeft") goPrev();
+  else if(e.key === "Enter" || e.key === " "){
+    if(views.home.classList.contains("is-active")) $("startBtn").click();
+  }
+});
+
+/* 初始化 */
+qTotalEl.textContent = "/ " + QS.length;
+</script>
+</body>
+</html>
